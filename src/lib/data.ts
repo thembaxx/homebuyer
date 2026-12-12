@@ -152,11 +152,7 @@ export const municipalities: MunicipalProfile[] = metroCatalog.map((metro) => {
 export function municipalityFor(property: Pick<Property, 'city' | 'suburb' | 'municipalityId'>) {
   if (property.municipalityId)
     return municipalities.find((item) => item.id === property.municipalityId);
-  const city = property.city
-    .toLowerCase()
-    .trim()
-    .replace(/[’']/g, '')
-    .replace(/\s+/g, ' ');
+  const city = property.city.toLowerCase().trim().replace(/[’']/g, '').replace(/\s+/g, ' ');
   return municipalities.find((item) => item.match.includes(city));
 }
 
